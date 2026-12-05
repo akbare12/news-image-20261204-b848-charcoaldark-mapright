@@ -28,13 +28,13 @@ def font(size, bold=False, cond=True):
 HEROES = [
     (1, "INDONESIA · PAPUA", "62 dead in Papua, 2 in Kendari",
      "Police said Friday: 69 injured and 11,111 displaced; Wamena recorded 39 dead. The main unrest was 1-2 Dec.",
-     "Reuters · AP", "OFFICIAL", (35, 58, 44), GREEN),
+     "Reuters · AP", "OFFICIAL", (62, 104, 74), GREEN),
     (5, "IRAN · STRAIT OF HORMUZ", "IRGC claims 3 tankers hit mines",
      "Claimed overnight fires: two north of Khasab, one near Musandam. Not independently verified.",
-     "AP · Arab News", "CLAIM", (28, 42, 66), RED),
+     "AP · Arab News", "CLAIM", (46, 78, 118), RED),
     (9, "MARKETS · CRYPTO", "Bitcoin tests the $50,000 line",
      "Near $51,100 on Friday, lowest since Aug 2024. US spot Bitcoin ETFs lost $715.6m on Thursday.",
-     "CoinDesk · Reuters", "FRIDAY SNAPSHOT", (58, 44, 22), AMBER),
+     "CoinDesk · Reuters", "FRIDAY SNAPSHOT", (118, 88, 38), AMBER),
 ]
 
 SCENES = [
@@ -193,15 +193,15 @@ PIN_COL = {1:GREEN,2:RED,3:AMBER,4:BLUE,5:RED,6:PINK,7:TEAL,8:GREEN,9:AMBER,10:B
 
 def draw_map(d, box):
     x0, y0, x1, y1 = box
-    panel(d, box, (22, 30, 42), (70, 90, 116), 1, 10)
-    put(d, (x0 + 14, y0 + 8), "WORLD MAP", font(21, True), INK)
-    put(d, (x1 - 14, y0 + 11), "PINS 1-13", font(16, True), AMBER, "ra")
+    panel(d, box, (238, 230, 214), (180, 168, 140), 1, 10)
+    put(d, (x0 + 14, y0 + 8), "WORLD MAP", font(21, True), (20, 20, 24))
+    put(d, (x1 - 14, y0 + 11), "PINS 1-13", font(16, True), (178, 52, 28), "ra")
     mx0, my0, mx1, my1 = x0 + 12, y0 + 42, x1 - 12, y1 - 30
-    d.rounded_rectangle([mx0, my0, mx1, my1], radius=8, fill=(16, 34, 54))
+    d.rounded_rectangle([mx0, my0, mx1, my1], radius=8, fill=(154, 194, 224))
     def proj(lon, lat):
         return (mx0 + (lon + 170) / 352 * (mx1 - mx0), my0 + (80 - lat) / 142 * (my1 - my0))
     for gy in range(my0 + 36, my1 - 8, 36):
-        d.line([mx0 + 6, gy, mx1 - 6, gy], fill=(28, 52, 76), width=1)
+        d.line([mx0 + 6, gy, mx1 - 6, gy], fill=(126, 168, 202), width=1)
     for poly in LAND:
         d.polygon([proj(lon, lat) for lon, lat in poly], fill=(74, 96, 78), outline=(126, 158, 124))
     for lon, lat in ((102, 0), (113, -2), (124, -3), (136, -4), (146, -6)):
@@ -210,26 +210,26 @@ def draw_map(d, box):
     for num, (lon, lat, dx, dy) in PINS.items():
         tx, ty = proj(lon, lat)
         px, py = tx + dx, ty + dy
-        d.line([tx, ty, px, py], fill=(240, 240, 235), width=1)
-        d.ellipse([tx - 3, ty - 3, tx + 3, ty + 3], fill=(255, 255, 255))
+        d.line([tx, ty, px, py], fill=(30, 40, 60), width=1)
+        d.ellipse([tx - 3, ty - 3, tx + 3, ty + 3], fill=(20, 20, 24))
         pin_badge(d, int(px), int(py), num, PIN_COL[num], 11)
-    put(d, (x0 + 14, y1 - 24), "Pin numbers match the 13 lead stories.", font(15), MUT)
+    put(d, (x0 + 14, y1 - 24), "Pin numbers match the 13 lead stories.", font(15), (92, 92, 102))
 
 def main():
     img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    d.rectangle([0, 0, W, 74], fill=(24, 25, 31))
-    d.rectangle([0, 74, W, 78], fill=AMBER)
+    d.rectangle([0, 0, W, 74], fill=(20, 21, 26))
+    d.rectangle([0, 74, W, 78], fill=RED)
     put(d, (20, 8), "FRIDAY 4 DECEMBER 2026", font(42, True), INK)
     put(d, (22, 50), "The world in one page - verified developments of the day", font(17), MUT)
     put(d, (1004, 10), "30 STORIES", font(30, True), AMBER, "ra")
     put(d, (1004, 44), "13 PINNED LEADS", font(16, True), TEAL, "ra")
-    d.rectangle([0, 78, W, 104], fill=(128, 34, 24))
+    d.rectangle([0, 78, W, 104], fill=AMBER)
     put(d, (512, 81), "PAPUA 64 DEAD IN SERIES  ·  HORMUZ CLAIM: 3 TANKERS  ·  US PAYROLLS -6,000  ·  RBI 6.00%  ·  BITCOIN ~$51,100",
-        font(17, True), (255, 244, 224), "ma")
+        font(17, True), (40, 28, 4), "ma")
     # Heroes, left column
     y = 112
-    for num, tag, head, deck, src, status, fill, colour in HEROES:
+    for num, tag, head, deck, src, status, fill, colour in (HEROES[2], HEROES[0], HEROES[1]):
         panel(d, [18, y, 650, y + 114], fill, colour, 2, 10)
         hero_art(d, [26, y + 8, 196, y + 104], num)
         pin_badge(d, 42, y + 24, num, colour, 14)
@@ -249,7 +249,7 @@ def main():
     for i, (num, tag, head, deck, src, colour) in enumerate(SCENES):
         cx = 18 + (i % 2) * 320
         cy = sy + (i // 2) * 76
-        panel(d, [cx, cy, cx + 312, cy + 70], PANEL, (58, 62, 76), 1, 8)
+        panel(d, [cx, cy, cx + 312, cy + 70], PANEL if i % 2 == 0 else (56, 62, 80), (58, 62, 76), 1, 8)
         mini_art(d, [cx + 6, cy + 6, cx + 66, cy + 64], num, colour)
         pin_badge(d, cx + 80, cy + 15, num, colour, 11)
         put(d, (cx + 96, cy + 5), tag, font(13, True), colour)
@@ -260,34 +260,34 @@ def main():
             ly += 14
     # Map and right rail
     draw_map(d, [662, 112, 1006, 470])
-    panel(d, [662, 478, 1006, 580], (52, 38, 20), AMBER, 2, 10)
-    put(d, (676, 486), "DATE CHECK - NOT FRIDAY NEWS", font(18, True), AMBER)
+    panel(d, [662, 478, 1006, 580], (250, 220, 150), AMBER, 2, 10)
+    put(d, (676, 486), "DATE CHECK - NOT FRIDAY NEWS", font(18, True), (150, 60, 10))
     checks = ["Thu 3 Dec: Kyiv mall 4 dead; Nepal 3,915 dead.",
               "Thu 3 Dec: Hormuz 1-tanker claim; Riyadh debris."]
     ly = 520
     for line in checks:
-        put(d, (676, ly), line, font(16), (244, 232, 210))
+        put(d, (676, ly), line, font(16), (60, 44, 16))
         ly += 26
-    panel(d, [662, 588, 1006, 852], PANEL2, (58, 62, 76), 1, 10)
-    put(d, (676, 596), "THE DAY IN NUMBERS", font(19, True), INK)
+    panel(d, [662, 588, 1006, 852], (238, 230, 214), (180, 168, 140), 1, 10)
+    put(d, (676, 596), "THE DAY IN NUMBERS", font(19, True), (20, 20, 24))
     stats = [("64", "dead in the Papua-Kendari series"), ("-6,000", "US November payroll change"),
              ("6.00%", "India repo rate after +50bp"), ("~$51,100", "Bitcoin, Friday snapshot"),
              ("23 yrs", "Yoon sentence after appeal"), ("8,700t", "N. Korea nuclear submarine")]
     ly = 626
     for value, label in stats:
-        put(d, (676, ly), value, font(27, True), AMBER)
-        put(d, (792, ly + 7), label, font(16), MUT)
+        put(d, (676, ly), value, font(27, True), (178, 52, 28))
+        put(d, (792, ly + 7), label, font(16), (70, 70, 80))
         ly += 37
     # ALSO strip, 17 more stories in three columns
-    panel(d, [18, 860, 1006, 1008], (24, 26, 33), (58, 62, 76), 1, 10)
-    put(d, (30, 866), "ALSO ON FRIDAY - STORIES 14-30", font(18, True), TEAL)
-    put(d, (994, 868), "Every lead dated Fri 4 Dec; earlier events labelled.", font(14), MUT, "ra")
+    panel(d, [18, 860, 1006, 1008], (238, 230, 214), (180, 168, 140), 1, 10)
+    put(d, (30, 866), "ALSO ON FRIDAY - STORIES 14-30", font(18, True), (0, 110, 100))
+    put(d, (994, 868), "Every lead dated Fri 4 Dec; earlier events labelled.", font(14), (92, 92, 102), "ra")
     for i, item in enumerate(ALSO):
         col, row = i // 6, i % 6
         x = 30 + col * 330
         yy = 892 + row * 19
-        put(d, (x, yy), str(14 + i), font(14, True), AMBER)
-        put(d, (x + 26, yy), item, font(14), (222, 225, 232))
+        put(d, (x, yy), str(14 + i), font(14, True), (178, 52, 28))
+        put(d, (x + 26, yy), item, font(14), (32, 32, 38))
     out = os.path.join(os.path.dirname(os.path.abspath(__file__)), "entry.png")
     img.save(out, optimize=True)
     print(out, os.path.getsize(out))
